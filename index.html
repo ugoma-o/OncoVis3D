@@ -8047,7 +8047,7 @@
                 : "images/Prone_Male.png";
             }
 
-            if (positionKey === "supine" && key === "gu:prostate") {
+            if (positionKey === "supine" && ["gu:prostate", "thoracic:nsclc", "thoracic:sclc"].includes(key)) {
               return "images/Supine_Chest_Male.png";
             }
 
