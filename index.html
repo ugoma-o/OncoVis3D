@@ -2905,8 +2905,6 @@
       background: rgba(255, 255, 255, 0.62);
     }
 
-    .print-only { display: none; }
-
     .app-page { display: none; }
     .app-page.active-page { display: block; }
 
@@ -3542,7 +3540,6 @@
       .hero-card, .patient-card, .viewer-card, .side-card { box-shadow: none; border: 1px solid #bbb; break-inside: avoid; }
       .workspace { display: block; }
       .side-column { display: block; }
-      .print-only { display: block; }
 
       /* Print a stable static image instead of the live cross-origin WebGL iframe. */
       .viewer-frame-wrap {
@@ -6620,12 +6617,6 @@
           </section>
         </section>
       </section>
-
-      
-      <section class="print-only">
-        <h2>Patient summary</h2>
-        <p id="printSummary"></p>
-      </section>
     </main>
 
     <footer class="footer">
@@ -8561,8 +8552,6 @@
     function updateDetails() {
       const system = activeSystem();
       const site = activeSite();
-      const purpose = site.purpose || system.purpose;
-      const expectation = site.expectation || system.expectation;
       const supportiveCare = Array.isArray(site.support) ? site.support : system.support;
 
       renderDiseaseScale();
@@ -8571,8 +8560,6 @@
       if ($("supportiveCare")) $("supportiveCare").innerHTML = supportiveCare.map(item => `<li>${item}</li>`).join("");
       updateTreatmentAtAGlanceSchedule();
       updateTimeline();
-      const selectedPosition = getSelectedPatientPosition();
-      $("printSummary").textContent = `${system.name}: ${site.name}. Patient position: ${selectedPosition.label}. ${purpose} Expected course: ${expectation}`;
     }
 
     function updateTreatmentAtAGlanceSchedule() {
