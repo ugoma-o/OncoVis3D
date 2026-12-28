@@ -961,6 +961,20 @@
       height: clamp(660px, 76vh, 960px);
     }
 
+    @media screen {
+      .viewer-frame-wrap.breast-viewer {
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        min-height: 0;
+        height: auto;
+      }
+
+      .breast-viewer > iframe.model-frame {
+        position: absolute;
+        inset: 0;
+      }
+    }
+
     .viewer-bottom-buffer {
       flex: 0 0 auto;
       min-height: 0;
@@ -6882,14 +6896,15 @@
     srOnlyStyle.innerHTML = `.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}`;
     document.head.appendChild(srOnlyStyle);
 
+    const breastViewerUrl = "https://human.biodigital.com/viewer/?id=7Frx&ui-anatomy-descriptions=true&ui-anatomy-pronunciations=true&ui-anatomy-labels=true&ui-audio=true&ui-chapter-list=false&ui-fullscreen=true&ui-help=true&ui-info=true&ui-label-list=true&ui-layers=true&ui-skin-layers=true&ui-loader=circle&ui-media-controls=full&ui-menu=true&ui-nav=true&ui-search=true&ui-tools=true&ui-tutorial=false&ui-undo=true&ui-whiteboard=true&initial.none=true&disable-scroll=false&uaid=Mp4uT&paid=o_064a1c76";
     const defaultEmbedLinks = {
       "gu:prostate": "https://human.biodigital.com/viewer/?id=7FfI&ui-anatomy-descriptions=true&ui-anatomy-pronunciations=false&ui-anatomy-labels=false&ui-audio=false&ui-chapter-list=false&ui-fullscreen=false&ui-help=false&ui-info=false&ui-label-list=true&ui-layers=false&ui-skin-layers=false&ui-loader=circle&ui-media-controls=none&ui-menu=false&ui-nav=false&ui-search=false&ui-tools=false&ui-tutorial=false&ui-undo=false&ui-whiteboard=false&initial.none=true&disable-scroll=false&load-rotate=3&uaid=Ml7DM&paid=o_064a1c76",
       "thoracic:nsclc": "https://human.biodigital.com/viewer/?id=7O66&ui-anatomy-descriptions=true&ui-anatomy-pronunciations=false&ui-anatomy-labels=true&ui-audio=true&ui-chapter-list=false&ui-fullscreen=true&ui-help=true&ui-info=true&ui-label-list=true&ui-layers=true&ui-skin-layers=true&ui-loader=circle&ui-media-controls=full&ui-menu=true&ui-nav=true&ui-search=true&ui-tools=true&ui-tutorial=false&ui-undo=true&ui-whiteboard=true&initial.none=true&disable-scroll=false&uaid=MidwC&paid=o_064a1c76",
       "thoracic:sclc": "https://human.biodigital.com/viewer/?id=7O66&ui-anatomy-descriptions=true&ui-anatomy-pronunciations=false&ui-anatomy-labels=true&ui-audio=true&ui-chapter-list=false&ui-fullscreen=true&ui-help=true&ui-info=true&ui-label-list=true&ui-layers=true&ui-skin-layers=true&ui-loader=circle&ui-media-controls=full&ui-menu=true&ui-nav=true&ui-search=true&ui-tools=true&ui-tutorial=false&ui-undo=true&ui-whiteboard=true&initial.none=true&disable-scroll=false&uaid=MidwC&paid=o_064a1c76",
-      "breast:whole-breast": "https://human.biodigital.com/viewer/?id=7Frx&ui-anatomy-descriptions=true&ui-anatomy-pronunciations=false&ui-anatomy-labels=false&ui-audio=false&ui-chapter-list=false&ui-fullscreen=false&ui-help=false&ui-info=false&ui-label-list=true&ui-layers=false&ui-skin-layers=false&ui-loader=circle&ui-media-controls=none&ui-menu=false&ui-nav=false&ui-search=false&ui-tools=false&ui-tutorial=false&ui-undo=false&ui-whiteboard=false&initial.none=true&disable-scroll=false&load-rotate=1&uaid=MlC9M&paid=o_064a1c76",
-      "breast:pbi": "https://human.biodigital.com/viewer/?id=7Frx&ui-anatomy-descriptions=true&ui-anatomy-pronunciations=false&ui-anatomy-labels=false&ui-audio=false&ui-chapter-list=false&ui-fullscreen=false&ui-help=false&ui-info=false&ui-label-list=true&ui-layers=false&ui-skin-layers=false&ui-loader=circle&ui-media-controls=none&ui-menu=false&ui-nav=false&ui-search=false&ui-tools=false&ui-tutorial=false&ui-undo=false&ui-whiteboard=false&initial.none=true&disable-scroll=false&load-rotate=1&uaid=MlC9M&paid=o_064a1c76",
-      "breast:chest-wall": "https://human.biodigital.com/viewer/?id=7Frx&ui-anatomy-descriptions=true&ui-anatomy-pronunciations=false&ui-anatomy-labels=false&ui-audio=false&ui-chapter-list=false&ui-fullscreen=false&ui-help=false&ui-info=false&ui-label-list=true&ui-layers=false&ui-skin-layers=false&ui-loader=circle&ui-media-controls=none&ui-menu=false&ui-nav=false&ui-search=false&ui-tools=false&ui-tutorial=false&ui-undo=false&ui-whiteboard=false&initial.none=true&disable-scroll=false&load-rotate=1&uaid=MlC9M&paid=o_064a1c76",
-      "breast:regional-nodes": "https://human.biodigital.com/viewer/?id=7Frx&ui-anatomy-descriptions=true&ui-anatomy-pronunciations=false&ui-anatomy-labels=false&ui-audio=false&ui-chapter-list=false&ui-fullscreen=false&ui-help=false&ui-info=false&ui-label-list=true&ui-layers=false&ui-skin-layers=false&ui-loader=circle&ui-media-controls=none&ui-menu=false&ui-nav=false&ui-search=false&ui-tools=false&ui-tutorial=false&ui-undo=false&ui-whiteboard=false&initial.none=true&disable-scroll=false&load-rotate=1&uaid=MlC9M&paid=o_064a1c76"
+      "breast:whole-breast": breastViewerUrl,
+      "breast:pbi": breastViewerUrl,
+      "breast:chest-wall": breastViewerUrl,
+      "breast:regional-nodes": breastViewerUrl
     };
 
     /* Optional site-specific still images for printed summaries.
@@ -7347,6 +7362,10 @@
       const key = embedKey(system.id, site.id);
       const url = sanitizeUrl(state.embedLinks[key]);
       const frame = $("modelFrame");
+      const isBreast = system.id === "breast";
+      $("viewerWrap").classList.toggle("breast-viewer", isBreast);
+      frame.title = isBreast ? "Embedded content viewer - 3D View" : "Embedded 3D anatomy model";
+      frame.loading = isBreast ? "lazy" : "eager";
       if (printModelSnapshotKey && printModelSnapshotKey !== key) {
         printModelSnapshotKey = "";
         printModelSnapshotSrc = "";
@@ -7362,7 +7381,8 @@
       if (url) {
         empty.style.display = "none";
 
-        frame.src = url;
+        // Keep the breast model in place when entering or leaving fullscreen triggers a resize.
+        if (!isBreast || frame.getAttribute("src") !== url) frame.src = url;
         frame.hidden = false;
       } else {
         frame.hidden = true;
